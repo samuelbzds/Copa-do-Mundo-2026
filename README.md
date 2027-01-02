@@ -26,17 +26,19 @@ A comparação deverá considerar os indicadores disponíveis na base, como gols
 
 ## Execução técnica
 
-O trabalho utiliza SQLite. Os arquivos de origem estão em `data/original/`, e a base de trabalho está em `data/trabalho/copa.db`.
+Este estudo de portfólio usa SQLite. Os arquivos de origem estão em `data/original/`, e a base de trabalho está em `data/trabalho/copa.db`.
 
-Os diagnósticos estão organizados por tema em [`data/trabalho/diagnostico/`](data/trabalho/diagnostico/). As consultas de duplicidade estão preparadas para 11 tabelas; `match_prediction_features` está fora do recorte atual. Os outros seis arquivos contêm a estrutura dos temas e serão desenvolvidos nas próximas etapas.
+Os diagnósticos 01 a 05 avaliam duplicidades, nulos e vazios, tipos e formatos, regras de negócio e valores extremos. O diagnóstico 05 usa o intervalo interquartil (IQR) para sinalizar valores que se afastam da distribuição observada. Esses sinais orientam revisão e não confirmam, por si só, erros nos dados.
 
-Para executar o trabalho já preparado, abra `data/trabalho/copa.db` em um cliente compatível com SQLite e execute `01_diagnostico_duplicados.sql`.
+Para executar, abra `data/trabalho/copa.db` em um cliente compatível com SQLite e execute, em ordem, os arquivos `01_diagnostico_duplicados.sql` a `05_diagnostico_valores_extremos_outliers.sql`.
 
 ## Análise e decisão
 
 ### Validação
 
-[Em aberto]
+Nos formatos verificados no diagnóstico 03, não foram encontrados valores inválidos. Foi identificada uma divergência em `tournament_stages.is_knockout`: o esquema declara `INTEGER`, mas os sete valores armazenados são textos (`True`/`False`).
+
+As consultas de regras de negócio do diagnóstico 04 executaram sem erro e não retornaram registros que violassem as regras avaliadas.
 
 ### Análise e hipóteses
 
